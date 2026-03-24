@@ -1035,7 +1035,7 @@ describe('KeypressContext', () => {
 
       // Advance timers to trigger the backslash timeout
       act(() => {
-        vi.runAllTimers();
+        vi.advanceTimersByTime(200);
       });
 
       expect(keyHandler).toHaveBeenCalledWith(
