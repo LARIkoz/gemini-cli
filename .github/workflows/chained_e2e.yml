@@ -340,7 +340,7 @@ jobs:
         with:
           name: 'eval-logs-${{ github.run_id }}-${{ github.run_attempt }}'
           path: 'evals/logs/api-reliability.jsonl'
-          retention-days: 7
+          retention-days: 30
 
   e2e:
     name: 'E2E'
