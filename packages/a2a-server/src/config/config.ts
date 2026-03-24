@@ -322,7 +322,7 @@ async function refreshAuthentication(
               ? initialAdcError.message
               : String(initialAdcError);
           throw new FatalAuthenticationError(
-            `${originalMessage}. Fallback to COMPUTE_ADC also failed: ${adcMessage}`,
+            `${originalMessage}. The initial COMPUTE_ADC attempt also failed: ${adcMessage}`,
           );
         } else {
           throw e;
