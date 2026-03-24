@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { FileSystemService } from '@google/gemini-cli-core';
+import { isWithinRoot, type FileSystemService } from '@google/gemini-cli-core';
 import type * as acp from '@agentclientprotocol/sdk';
 
 /**
@@ -16,10 +16,11 @@ export class AcpFileSystemService implements FileSystemService {
     private readonly sessionId: string,
     private readonly capabilities: acp.FileSystemCapabilities,
     private readonly fallback: FileSystemService,
+    private readonly root: string,
   ) {}
 
   async readTextFile(filePath: string): Promise<string> {
-    if (!this.capabilities.readTextFile) {
+    if (!this.capabilities.readTextFile || !isWithinRoot(filePath, this.root)) {
       return this.fallback.readTextFile(filePath);
     }
 
@@ -34,7 +35,10 @@ export class AcpFileSystemService implements FileSystemService {
   }
 
   async writeTextFile(filePath: string, content: string): Promise<void> {
-    if (!this.capabilities.writeTextFile) {
+    if (
+      !this.capabilities.writeTextFile ||
+      !isWithinRoot(filePath, this.root)
+    ) {
       return this.fallback.writeTextFile(filePath, content);
     }
 
